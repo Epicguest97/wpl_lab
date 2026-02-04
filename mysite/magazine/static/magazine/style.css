@@ -1,0 +1,57 @@
+/* Magazine Cover Generator Styles */
+
+/* Additional styles that can be used with the magazine app */
+
+.magazine-effects {
+    transition: all 0.3s ease;
+}
+
+.magazine-cover:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+}
+
+/* Print styles for magazine cover */
+@media print {
+    body {
+        background: none;
+    }
+    .form-section {
+        display: none;
+    }
+    .preview-section {
+        box-shadow: none;
+        padding: 0;
+    }
+    .magazine-cover {
+        box-shadow: none;
+        max-height: none;
+        height: 100vh;
+    }
+}
+
+/* Animation for cover generation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.magazine-cover {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .cover-title {
+        font-size: 28px !important;
+    }
+    .cover-subtitle {
+        font-size: 16px !important;
+    }
+}

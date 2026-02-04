@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        .marks-section {
+            display: flex;
+            gap: 20px;
+        }
+        .marks-section .form-group {
+            flex: 1;
+        }
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+        }
+        .result-section h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        .percentage-label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1565c0;
+            padding: 10px;
+            background-color: #e3f2fd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        textarea#student-details {
+            width: 100%;
+            height: 200px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Student Details Form</h1>
+        
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="name">Student Name:</label>
+                <input type="text" id="name" name="name" required placeholder="Enter student name">
+            </div>
+            
+            <div class="form-group">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="address">Address:</label>
+                <textarea id="address" name="address" rows="3" required placeholder="Enter address"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact">Contact Number:</label>
+                <input type="tel" id="contact" name="contact" required placeholder="Enter contact number">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email ID:</label>
+                <input type="email" id="email" name="email" required placeholder="Enter email address">
+            </div>
+            
+            <h3>Marks (out of 100)</h3>
+            <div class="marks-section">
+                <div class="form-group">
+                    <label for="english">English:</label>
+                    <input type="number" id="english" name="english" min="0" max="100" required placeholder="0-100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="physics">Physics:</label>
+                    <input type="number" id="physics" name="physics" min="0" max="100" required placeholder="0-100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="chemistry">Chemistry:</label>
+                    <input type="number" id="chemistry" name="chemistry" min="0" max="100" required placeholder="0-100">
+                </div>
+            </div>
+            
+            <button type="submit">Submit</button>
+        </form>
+        
+        {% if student_data %}
+        <div class="result-section">
+            <h2>Student Details Submitted</h2>
+            
+            <label class="percentage-label">
+                Total Percentage: {{ percentage }}%
+            </label>
+            
+            <div class="form-group">
+                <label for="student-details">Student Information:</label>
+                <textarea id="student-details" readonly>{{ student_data }}</textarea>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
